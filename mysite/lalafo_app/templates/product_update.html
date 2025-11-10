@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить продукт</title>
+    <style>
+        body {
+            font-family: "Playfair Display", serif;
+            background-color: #f5f3ef;
+            color: #2f2f2f;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 45px 50px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            width: 420px;
+            border: 1px solid #e0dcd5;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #3a3a3a;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cfcac2;
+            border-radius: 10px;
+            background-color: #faf9f7;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            font-family: "Playfair Display", serif;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #a08d74;
+            box-shadow: 0 0 0 3px rgba(160, 141, 116, 0.15);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #b6a189; /* утончённый бежево-золотой */
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #a18d77;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #6b5c4c;
+            font-weight: 500;
+            transition: 0.2s;
+            font-family: "Playfair Display", serif;
+        }
+
+        .back-btn:hover {
+            color: #4b4034;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Добавить продукт</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <a href="{% url 'product_list' %}" class="back-btn">← Назад к списку</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все товары</title>
+    <style>
+        body {
+            background-color: #f8f8f8;
+            font-family: 'Playfair Display', serif;
+            color: #2f2f2f;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            font-size: 36px;
+            letter-spacing: 1.5px;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background-color: #f3f3f3;
+        }
+
+        .product-card p {
+            font-size: 15px;
+            margin: 6px 0;
+            color: #3b3b3b;
+        }
+
+        .product-card .price {
+            font-size: 18px;
+            color: #000;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .product-card .status {
+            color: #666;
+            font-style: italic;
+        }
+
+        .ornament {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b8b8b8, transparent);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: #9c9c9c;
+            margin-top: 8px;
+        }
+
+        /* 💎 Кнопки в стиле old money */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        button {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            color: #1a1a1a;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            padding: 10px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        button:hover {
+            background-color: #f2f2f2;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        button a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Все товары</h1>
+
+<div class="product-container">
+    {% for i in products %}
+    <div class="product-card">
+        {% if i.image %}
+            <img src="{{ i.image.url }}" alt="{{ i.product_name }}">
+        {% else %}
+            <img src="https://cdn-icons-png.flaticon.com/512/679/679720.png" alt="Sticker">
+        {% endif %}
+
+        <p><strong>Название:</strong> <a href="{% url 'product_detail' i.pk %}">{{ i.product_name }}</a></p>
+        <p class="price">{{ i.price }} сом</p>
+
+        <div class="ornament"></div>
+
+        {% if i.product_type %}
+            <p class="status">Состояние: Новый</p>
+        {% else %}
+            <p class="status">Состояние: Б/у</p>
+        {% endif %}
+
+        <p class="date">Создано: {{ i.created_date }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="button-container">
+    <button><a href="{% url 'product_create' %}">Добавить объявление</a></button>
+</div>
+
+</body>
+</html>

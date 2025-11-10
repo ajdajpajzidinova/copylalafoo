@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.product_name }}</title>
+    <style>
+        body {
+            background-color: #f8f8f8;
+            font-family: 'Playfair Display', serif;
+            color: #2f2f2f;
+            margin: 0;
+            padding: 60px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+            border: 1px solid #e5e5e5;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 34px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .ornament {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b8b8b8, transparent);
+            margin: 20px auto 40px;
+            border-radius: 2px;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            background-color: #fafafa;
+        }
+
+        .product-info p {
+            font-size: 17px;
+            margin: 10px 0;
+            color: #2f2f2f;
+            line-height: 1.6;
+        }
+
+        .product-info strong {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000;
+            margin-top: 20px;
+        }
+
+        .status {
+            font-style: italic;
+            color: #666;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        button {
+            background-color: #fefefe;
+            border: 1px solid #c9c2b9;
+            color: #1a1a1a;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            padding: 10px 26px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        button:hover {
+            background-color: #f2f2f2;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        button a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 40px;
+            font-size: 16px;
+            color: #6b705c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #4a4f42;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>{{ product.product_name }}</h1>
+    <div class="ornament"></div>
+
+    <div class="image-container">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+        {% else %}
+            <img src="https://cdn-icons-png.flaticon.com/512/679/679720.png" alt="Нет изображения">
+        {% endif %}
+    </div>
+
+    <div class="product-info">
+        <p class="price">{{ product.price }} сом</p>
+        <p><strong>Контакты:</strong> {{ product.product_number }}</p>
+
+        {% if product.product_type %}
+            <p class="status"><strong>Состояние:</strong> Новый</p>
+        {% else %}
+            <p class="status"><strong>Состояние:</strong> Б/у</p>
+        {% endif %}
+
+        <p><strong>Описание:</strong> {{ product.description }}</p>
+        <p><strong>Создано:</strong> {{ product.created_date }}</p>
+    </div>
+
+    <div class="button-container">
+        <button><a href="{% url 'product_update' product.pk %}">Изменить</a></button>
+        <button><a href="{% url 'product_delete' product.pk %}">Удалить</a></button>
+    </div>
+
+    <a href="{% url 'product_list' %}" class="back-link">← Назад ко всем товарам</a>
+</div>
+
+</body>
+</html>

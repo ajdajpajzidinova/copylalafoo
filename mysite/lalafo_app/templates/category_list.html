@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f2ed;
+            font-family: 'Playfair Display', serif;
+            color: #2b2b2b;
+            padding-bottom: 60px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.5rem;
+            color: #3a3a3a;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            border: 1px solid #d6d1c4;
+            border-radius: 18px;
+            background-color: #faf9f7;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            filter: brightness(0.9);
+        }
+
+        .card-body {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #3a3a3a;
+            font-weight: 600;
+        }
+
+        .card hr {
+            width: 40%;
+            margin: 10px auto;
+            border: 0;
+            border-top: 1px solid #c7c3b8;
+        }
+
+        .container {
+            max-width: 1150px;
+        }
+
+        /* Эффект мягкого появления */
+        .card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Категории</h1>
+
+    <div class="row g-4">
+        {% for i in categories %}
+        <div class="col-md-4 col-sm-6 col-lg-3">
+            <div class="card">
+                {% if i.image %}
+                    <img src="{{ i.image.url }}" class="card-img-top" alt="{{ i.category_name }}">
+                {% else %}
+                    <!-- нейтральное изображение по умолчанию -->
+                    <img src="https://images.unsplash.com/photo-1520962918287-7448c2878f65?auto=format&fit=crop&w=800&q=80"
+                         class="card-img-top" alt="default">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ i.category_name }}</h5>
+                    <hr>
+                    <p style="font-size: 0.9rem; color: #777;">Классическая элегантность</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">Нет категорий</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
